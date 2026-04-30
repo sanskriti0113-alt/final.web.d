@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend - Finance Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap)" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="logo">
+                <img src="img/logo.jpeg" alt="SmartSpend Logo" class="logo-img">
+                <h1>SmartSpend</h1>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active" data-section="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </li>
+                <li class="nav-item" data-section="transactions">
+                    <span class="icon">💳</span> Transactions
+                </li>
+                <li class="nav-item" data-section="goals">
+                    <span class="icon">🎯</span> Goals
+                </li>
+                <!-- <li class="nav-item" data-section="analytics">
+                    <span class="icon">📈</span> Analytics
+                </li> -->
+                <li class="nav-item" data-section="settings">
+                    <span class="icon">⚙️</span> Settings
+                </li>
+            </ul>
+            <div class="user-profile">
+                <img src="user-avatar.png" alt="User Avatar" class="avatar">
+                <div class="user-info">
+                    <span class="user-name">Sanskriti</span>
+                    <span class="user-email">sanskriti@email.com</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h2 class="page-title">Dashboard</h2>
+                    <p class="date" id="currentDate"></p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-primary" id="addTransactionBtn">
+                        + Add Transaction
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card income">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Monthly Income</span>
+                            <span class="stat-value" id="monthlyIncome">₹0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card expenses">
+                        <div class="stat-icon">🛒</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Spent</span>
+                            <span class="stat-value" id="totalSpent">₹0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card savings">
+                        <div class="stat-icon">🏦</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Savings</span>
+                            <span class="stat-value" id="totalSavings">₹0</span>
+                        </div>
+                    </div>
+                    <!-- <div class="stat-card allowance">
+                        <div class="stat-icon">✨</div>
+                        <div class="stat-details">
+                            <span class="stat-label">Today's Allowance</span>
+                            <span class="stat-value" id="dailyAllowance">₹0</span>
+                        </div>
+                    </div> -->
+                </div>
+
+                <!-- Spending Ratio -->
+                <div class="content-grid">
+                    <div class="card spending-ratio">
+                        <h3>Spending Ratio</h3>
+                        <div class="ratio-chart">
+                            <div class="circular-progress" id="spendingProgress">
+                                <span class="percentage" id="spendingPercentage">0%</span>
+                            </div>
+                            <div class="ratio-legend">
+                                <div class="legend-item">
+                                    <span class="dot spent"></span>
+                                    <span>Spent</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="dot remaining"></span>
+                                    <span>Remaining</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goals Progress -->
+                    <div class="card goals-preview">
+                        <div class="card-header">
+                            <h3>Savings Goals</h3>
+                            <button class="btn-link" id="addGoalBtn">+ Add Goal</button>
+                        </div>
+                        <div class="goals-list" id="goalsList">
+                            <!-- Goals will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card recent-transactions">
+                    <div class="card-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="btn-link">View All</button>
+                    </div>
+                    <div class="transactions-list" id="recentTransactions">
+                        <!-- Transactions will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Insights -->
+                <div class="card insights">
+                    <h3>💡 Today's Insights</h3>
+                    <div class="insights-content" id="insightsContent">
+                        <p>Add your income and transactions to get personalized insights!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section id="transactions" class="section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>All Transactions</h3>
+                        <div class="filter-group">
+                            <select id="filterPeriod">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                            </select>
+                            <select id="filterCategory">
+                                <option value="all">All Categories</option>
+                                <option value="food">Food</option>
+                                <option value="transport">Transport</option>
+                                <option value="entertainment">Entertainment</option>
+                                <option value="shopping">Shopping</option>
+                                <option value="bills">Bills</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="transactions-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allTransactions">
+                                <!-- All transactions will be listed here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals Section -->
+            <section id="goals" class="section">
+                <div class="goals-grid" id="goalsGrid">
+                    <!-- Goals cards will be populated here -->
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="section">
+                <div class="analytics-grid">
+                    <div class="card">
+                        <h3>Spending by Category</h3>
+                        <div class="chart-container">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                        <div class="category-breakdown" id="categoryBreakdown">
+                            <!-- Category breakdown will be shown here -->
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Weekly Spending Trend</h3>
+                        <div class="chart-container">
+                            <canvas id="weeklyChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card full-width">
+                        <h3>Monthly Overview</h3>
+                        <div class="chart-container">
+                            <canvas id="monthlyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="section">
+                <div class="card">
+                    <h3>Profile Settings</h3>
+                    <form id="settingsForm" class="settings-form">
+                        <div class="form-group">
+                            <label>Profile Photo</label>
+                            <div class="photo-upload">
+                                <img src="user-avatar.png" alt="Profile" id="profilePreview" class="profile-preview">
+                                <input type="file" id="profilePhoto" accept="image/*">
+                                <button type="button" class="btn btn-secondary" onclick="document.getElementById('profilePhoto').click()">
+                                    Change Photo
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="userName">Name</label>
+                            <input type="text" id="userName" value="Sanskriti">
+                        </div>
+                        <div class="form-group">
+                            <label for="userEmail">Email</label>
+                            <input type="email" id="userEmail" value="sanskriti@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="monthlyIncomeInput">Monthly Income (₹)</label>
+                            <input type="number" id="monthlyIncomeInput" placeholder="Enter your monthly income">
+                        </div>
+                        <div class="form-group">
+                            <label for="currency">Currency</label>
+                            <select id="currency">
+                                <option value="INR">₹ INR</option>
+                                <option value="USD">$ USD</option>
+                                <option value="EUR">€ EUR</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Transaction Modal -->
+    <div class="modal" id="transactionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Transaction</h3>
+                <button class="close-btn" id="closeTransactionModal">&times;</button>
+            </div>
+            <form id="transactionForm">
+                <div class="form-group">
+                    <label for="transactionType">Type</label>
+                    <select id="transactionType">
+                        <option value="expense">Expense</option>
+                        <option value="income">Income</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionAmount">Amount (₹)</label>
+                    <input type="number" id="transactionAmount" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="transactionDescription">Description</label>
+                    <input type="text" id="transactionDescription" required>
+                </div>
+                <div class="form-group" id="categoryGroup">
+                    <label for="transactionCategory">Category</label>
+                    <select id="transactionCategory">
+                        <option value="food">🍔 Food</option>
+                        <option value="transport">🚗 Transport</option>
+                        <option value="entertainment">🎬 Entertainment</option>
+                        <option value="shopping">🛍️ Shopping</option>
+                        <option value="bills">📄 Bills</option>
+                        <option value="other">📦 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="transactionDate">Date</label>
+                    <input type="date" id="transactionDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Add Transaction</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Goal Modal -->
+    <div class="modal" id="goalModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Savings Goal</h3>
+                <button class="close-btn" id="closeGoalModal">&times;</button>
+            </div>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label for="goalName">Goal Name</label>
+                    <input type="text" id="goalName" required placeholder="e.g., Trip to Japan">
+                </div>
+                <div class="form-group">
+                    <label for="goalIcon">Icon</label>
+                    <select id="goalIcon">
+                        <option value="✈️">✈️ Travel</option>
+                        <option value="💻">💻 Gadget</option>
+                        <option value="🏠">🏠 Home</option>
+                        <option value="🚗">🚗 Vehicle</option>
+                        <option value="🎓">🎓 Education</option>
+                        <option value="💰">💰 Emergency Fund</option>
+                        <option value="🎁">🎁 Gift</option>
+                        <option value="🎯">🎯 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="goalImage">Goal Image (optional)</label>
+                    <input type="file" id="goalImage" accept="image/*">
+                    <img src="" alt="" id="goalImagePreview" class="goal-image-preview" style="display: none;">
+                </div>
+                <div class="form-group">
+                    <label for="goalTarget">Target Amount (₹)</label>
+                    <input type="number" id="goalTarget" required min="1">
+                </div>
+                <div class="form-group">
+                    <label for="goalDeadline">Target Date</label>
+                    <input type="date" id="goalDeadline" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
